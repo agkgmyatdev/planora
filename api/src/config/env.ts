@@ -7,7 +7,8 @@ const envSchema = z.object({
 	CLIENT_URL: z.url(),
 	DATABASE_URL: z.string(),
 	JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters long"),
-	JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(604800),
+	JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(900),
+	REFRESH_TOKEN_EXPIRES_IN_DAYS: z.coerce.number().int().positive().default(7),
 });
 
 const result = envSchema.parse(process.env);
