@@ -1,19 +1,17 @@
 {
 	"compilerOptions": {
-		"module": "esnext",
-		"moduleResolution": "bundler",
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
 		"target": "ES2023",
 		"lib": ["ES2023"],
 		"strict": true,
 		"noUncheckedIndexedAccess": true,
 		"verbatimModuleSyntax": true,
-		"rootDir": "src",
-		"outDir": "dist",
+		"rootDir": "./src",
+		"outDir": "./dist",
 		"sourceMap": true,
 		"types": ["node"],
 		"skipLibCheck": true,
-		"esModuleInterop": true,
-		"ignoreDeprecations": "6.0"
 	},
 	"include": ["src"]
 }
