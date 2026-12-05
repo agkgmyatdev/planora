@@ -1,6 +1,6 @@
 import { Prisma } from "../generated/prisma/client.js";
 import { createHttpError } from "../lib/httpError.js";
-import { hashPassword } from "../lib/password.js";
+import { hashPassword, verifyPassword } from "../lib/password.js";
 import { prisma } from "../lib/prisma.js";
 import {
 	generateRefreshToken,
@@ -8,7 +8,11 @@ import {
 	refreshTokenExpiry,
 	signAccessToken,
 } from "../lib/tokens.js";
-import type { RegisterInput } from "../config/auth.js";
+import type { RegisterInput, LoginInput } from "../config/auth.js";
+
+const INVALID_CREDENTIALS_MESSAGE = "Invalid email or password";
+// Throwaway hash so unknown emails take as long to check as real ones
+const DUMMY_PASSWORD_HASH = await hashPassword("not-a-real-password");
 
 // Prisma uses code P2002 when a unique column (like email) already exists
 function isUniqueConstraintError(error: unknown): boolean {
@@ -56,6 +60,32 @@ export async function registerUser(input: RegisterInput) {
 
 	return {
 		user,
+		accessToken: tokens.accessToken,
+		refreshToken: tokens.refreshToken,
+	};
+}
+
+function findUserByEmail(email: string) {
+	return prisma.user.findUnique({
+		where: { email },
+		select: { id: true, name: true, email: true, password: true },
+	});
+}
+
+export async function loginUser(input: LoginInput) {
+	const user = await findUserByEmail(input.email);
+
+	// Always run bcrypt, even when the email is unknown
+	const hashToCheck = user ? user.password : DUMMY_PASSWORD_HASH;
+	const passwordMatches = await verifyPassword(input.password, hashToCheck);
+
+	if (!user || !passwordMatches) {
+		throw createHttpError(401, INVALID_CREDENTIALS_MESSAGE);
+	}
+	const tokens = await issueTokens(user.id);
+
+	return {
+		user: { id: user.id, name: user.name, email: user.email },
 		accessToken: tokens.accessToken,
 		refreshToken: tokens.refreshToken,
 	};

@@ -4,8 +4,6 @@ import bcrypt from "bcrypt";
 import { faker } from "@faker-js/faker";
 import { TaskPriority, TaskStatus } from "../generated/prisma/enums.js";
 
-faker.seed(20); // Same fake data on every run
-
 async function main() {
 	// Never seed a production database
 	if (env.NODE_ENV === "production") {
