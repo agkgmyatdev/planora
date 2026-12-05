@@ -1,8 +1,8 @@
-import { prisma } from "../lib/prisma";
-import { env } from "../src/config/env";
+import { prisma } from "../lib/prisma.js";
+import { env } from "../config/env.js";
 import bcrypt from "bcrypt";
 import { faker } from "@faker-js/faker";
-import { TaskPriority, TaskStatus } from "../generated/prisma/enums";
+import { TaskPriority, TaskStatus } from "../generated/prisma/enums.js";
 
 faker.seed(20); // Same fake data on every run
 

@@ -2,10 +2,10 @@ import bcrypt from "bcrypt";
 
 const SALT_ROUNDS = 12;
 
-export function hashPassword(plain: string): Promise<string> {
-	return bcrypt.hash(plain, SALT_ROUNDS);
+export function hashPassword(plainPassword: string): Promise<string> {
+	return bcrypt.hash(plainPassword, SALT_ROUNDS);
 }
 
-export function verifyPassword(plain: string, hash: string): Promise<boolean> {
-	return bcrypt.compare(plain, hash);
+export function verifyPassword(plainPassword: string, password: string): Promise<boolean> {
+	return bcrypt.compare(plainPassword, password);
 }
