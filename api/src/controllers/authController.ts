@@ -1,6 +1,8 @@
 import type { Response, Request } from "express";
-import { setRefreshCookie } from "../lib/cookies.js";
-import { registerUser, loginUser } from "../services/auth.js";
+import { REFRESH_COOKIE_NAME, setRefreshCookie } from "../lib/cookies.js";
+import { registerUser } from "../services/register.js";
+import { loginUser } from "../services/login.js";
+import { refreshSession } from "../services/refresh.js";
 
 export async function register(req: Request, res: Response): Promise<void> {
 	// The body was already checked and cleaned by validateBody
@@ -23,4 +25,15 @@ export async function login(req: Request, res: Response): Promise<void> {
 		user: login.user,
 		accessToken: login.accessToken,
 	});
+}
+
+export async function refresh(req: Request, res: Response): Promise<void> {
+	const cookieValue = req.cookies[REFRESH_COOKIE_NAME];
+	const refreshToken = typeof cookieValue === "string" ? cookieValue : "";
+
+	const result = await refreshSession(refreshToken);
+
+	setRefreshCookie(res, result.refreshToken);
+
+	res.status(200).json({ accessToken: result.accessToken });
 }
