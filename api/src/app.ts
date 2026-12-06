@@ -7,6 +7,7 @@ import type { Request, Response, NextFunction } from "express";
 import cookieParser from "cookie-parser";
 import { authRouter } from "./routes/auth.js";
 import { isHttpError } from "./lib/errors/httpError.js";
+import { projectRouter } from "./routes/project.js";
 
 export const app = express();
 
@@ -40,6 +41,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+
+app.use("/api/projects", projectRouter);
 
 app.use((req, res) => {
 	res.status(404).json({ message: "Route not found" });

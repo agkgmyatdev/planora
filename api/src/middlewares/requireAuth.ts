@@ -20,3 +20,8 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
 	res.locals.userId = userId;
 	next();
 }
+
+// Reads the user id that requireAuth stored for this request
+export function getAuthUserId(res: Response): string {
+	return res.locals.userId as string;
+}

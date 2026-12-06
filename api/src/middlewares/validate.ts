@@ -20,3 +20,16 @@ export function validateBody(schema: z.ZodType) {
 		next();
 	};
 }
+
+// Checks req.params (like :id) against a Zod schema
+export function validateParams(schema: z.ZodType) {
+	return (req: Request, res: Response, next: NextFunction): void => {
+		const result = schema.safeParse(req.params);
+
+		if (!result.success) {
+			res.status(400).json({ message: "Invalid URL parameter" });
+			return;
+		}
+		next();
+	};
+}
