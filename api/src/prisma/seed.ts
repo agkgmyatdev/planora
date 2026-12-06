@@ -1,4 +1,4 @@
-import { prisma } from "../lib/prisma.js";
+import { prisma } from "../lib/db/prisma.js";
 import { env } from "../config/env.js";
 import bcrypt from "bcrypt";
 import { faker } from "@faker-js/faker";

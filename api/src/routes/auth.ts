@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { validateBody } from "../middlewares/validate.js";
-import { register, login, refresh } from "../controllers/authController.js";
+import { register, login, refresh, me, logout } from "../controllers/authController.js";
 import { registerSchema, loginSchema } from "../config/auth.js";
+import { requireAuth } from "../middlewares/requireAuth.js";
 
 // Stricter than the global limit, to slow down password guessing
 const authLimiter = rateLimit({
@@ -19,3 +20,5 @@ export const authRouter = Router();
 authRouter.post("/register", authLimiter, validateBody(registerSchema), register);
 authRouter.post("/login", authLimiter, validateBody(loginSchema), login);
 authRouter.post("/refresh", refresh);
+authRouter.post("/logout", logout);
+authRouter.get("/me", requireAuth, me);

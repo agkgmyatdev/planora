@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import jwt from "jsonwebtoken";
-import { env } from "../config/env.js";
+import { env } from "../../config/env.js";
 
 const JWT_ALGORITHM = "HS256";
 const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;

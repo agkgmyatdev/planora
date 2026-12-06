@@ -6,7 +6,7 @@ import { env } from "./config/env.js";
 import type { Request, Response, NextFunction } from "express";
 import cookieParser from "cookie-parser";
 import { authRouter } from "./routes/auth.js";
-import { isHttpError } from "./lib/httpError.js";
+import { isHttpError } from "./lib/errors/httpError.js";
 
 export const app = express();
 

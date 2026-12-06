@@ -1,7 +1,7 @@
-import { hashToken } from "../lib/tokens.js";
+import { hashToken } from "../../lib/auth/tokens.js";
 import { issueTokens } from "./session.js";
-import { prisma } from "../lib/prisma.js";
-import { createHttpError } from "../lib/httpError.js";
+import { prisma } from "../../lib/db/prisma.js";
+import { createHttpError } from "../../lib/errors/httpError.js";
 
 const INVALID_SESSION_MESSAGE = "Invalid or expired session";
 

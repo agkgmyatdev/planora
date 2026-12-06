@@ -1,6 +1,6 @@
-import type { RegisterInput } from "../config/auth.js";
-import { hashPassword } from "../lib/password.js";
-import { createUser } from "./user.js";
+import type { RegisterInput } from "../../config/auth.js";
+import { hashPassword } from "../../lib/auth/password.js";
+import { createUser } from "../user/user.js";
 import { issueTokens } from "./session.js";
 
 export async function registerUser(input: RegisterInput) {

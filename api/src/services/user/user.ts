@@ -1,12 +1,11 @@
-import { Prisma } from "../generated/prisma/client.js";
-import { prisma } from "../lib/prisma.js";
-import { hashPassword, verifyPassword } from "../lib/password.js";
-import { createHttpError } from "../lib/httpError.js";
-import { issueTokens } from "./session.js";
-import type { RegisterInput, LoginInput } from "../config/auth.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import { prisma } from "../../lib/db/prisma.js";
+import { hashPassword } from "../../lib/auth/password.js";
+import { createHttpError } from "../../lib/errors/httpError.js";
+import type { RegisterInput } from "../../config/auth.js";
 
 // The user fields that are safe to send back to the client
-type PublicUser = {
+export type PublicUser = {
 	id: string;
 	name: string;
 	email: string;
@@ -36,6 +35,13 @@ export function findUserByEmail(email: string) {
 	return prisma.user.findUnique({
 		where: { email },
 		select: { id: true, name: true, email: true, password: true },
+	});
+}
+
+export function findUserById(id: string): Promise<PublicUser | null> {
+	return prisma.user.findUnique({
+		where: { id },
+		select: { id: true, name: true, email: true },
 	});
 }
 

@@ -1,8 +1,8 @@
-import type { LoginInput } from "../config/auth.js";
-import { findUserByEmail } from "./user.js";
-import { DUMMY_PASSWORD_HASH, INVALID_CREDENTIALS_MESSAGE } from "./user.js";
-import { verifyPassword } from "../lib/password.js";
-import { createHttpError } from "../lib/httpError.js";
+import type { LoginInput } from "../../config/auth.js";
+import { findUserByEmail } from "../user/user.js";
+import { DUMMY_PASSWORD_HASH, INVALID_CREDENTIALS_MESSAGE } from "../user/user.js";
+import { verifyPassword } from "../../lib/auth/password.js";
+import { createHttpError } from "../../lib/errors/httpError.js";
 import { issueTokens } from "./session.js";
 
 export async function loginUser(input: LoginInput) {

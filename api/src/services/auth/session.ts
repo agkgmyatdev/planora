@@ -1,10 +1,10 @@
-import { prisma } from "../lib/prisma.js";
+import { prisma } from "../../lib/db/prisma.js";
 import {
 	generateRefreshToken,
 	hashToken,
 	refreshTokenExpiry,
 	signAccessToken,
-} from "../lib/tokens.js";
+} from "../../lib/auth/tokens.js";
 
 // Creates both tokens and stores only the hash of the refresh token
 export async function issueTokens(userId: string) {

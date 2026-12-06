@@ -1,8 +1,10 @@
 import type { Response, Request } from "express";
-import { REFRESH_COOKIE_NAME, setRefreshCookie } from "../lib/cookies.js";
-import { registerUser } from "../services/register.js";
-import { loginUser } from "../services/login.js";
-import { refreshSession } from "../services/refresh.js";
+import { clearRefreshCookie, readRefreshCookie, setRefreshCookie } from "../lib/auth/cookies.js";
+import { registerUser } from "../services/auth/register.js";
+import { loginUser } from "../services/auth/login.js";
+import { logoutUser } from "../services/auth/logout.js";
+import { refreshSession } from "../services/auth/refresh.js";
+import { getCurrentUser } from "../services/user/me.js";
 
 export async function register(req: Request, res: Response): Promise<void> {
 	// The body was already checked and cleaned by validateBody
@@ -28,12 +30,25 @@ export async function login(req: Request, res: Response): Promise<void> {
 }
 
 export async function refresh(req: Request, res: Response): Promise<void> {
-	const cookieValue = req.cookies[REFRESH_COOKIE_NAME];
-	const refreshToken = typeof cookieValue === "string" ? cookieValue : "";
-
-	const result = await refreshSession(refreshToken);
+	const result = await refreshSession(readRefreshCookie(req));
 
 	setRefreshCookie(res, result.refreshToken);
 
 	res.status(200).json({ accessToken: result.accessToken });
+}
+
+export async function logout(req: Request, res: Response): Promise<void> {
+	await logoutUser(readRefreshCookie(req));
+
+	clearRefreshCookie(res);
+
+	res.status(204).send();
+}
+
+export async function me(req: Request, res: Response): Promise<void> {
+	// Set by requireAuth after the token was verified
+	const userId = res.locals.userId as string;
+	const user = await getCurrentUser(userId);
+
+	res.status(200).json({ user });
 }

@@ -1,5 +1,5 @@
-import type { CookieOptions, Response } from "express";
-import { env } from "../config/env.js";
+import type { CookieOptions, Response, Request } from "express";
+import { env } from "../../config/env.js";
 
 export const REFRESH_COOKIE_NAME = "refresh_token";
 
@@ -27,4 +27,10 @@ export function setRefreshCookie(res: Response, token: string): void {
 
 export function clearRefreshCookie(res: Response): void {
 	res.clearCookie(REFRESH_COOKIE_NAME, refreshCookieOptions);
+}
+
+// Returns the refresh token from the cookie, or "" if it is missing
+export function readRefreshCookie(req: Request): string {
+	const value = req.cookies[REFRESH_COOKIE_NAME];
+	return typeof value === "string" ? value : "";
 }

@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { verifyAccessToken } from "../lib/tokens.js";
+import { verifyAccessToken } from "../lib/auth/tokens.js";
 
 // Blocks the request unless a valid access token is sent
 export function requireAuth(req: Request, res: Response, next: NextFunction): void {
